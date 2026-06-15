@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منشئ قَبس - Qabas Builder</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons via FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h1 class="brand-title">
+                <i class="fa-solid fa-quran"></i> منشئ قَبس
+            </h1>
+            
+            <form id="builder-form" class="settings-form">
+                <div class="form-group">
+                    <label for="surah">السورة (رقم 1-114)</label>
+                    <input type="number" id="surah" name="surah" value="1" min="1" max="114">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startAyah">من آية</label>
+                        <input type="number" id="startAyah" name="startAyah" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="endAyah">إلى آية</label>
+                        <input type="number" id="endAyah" name="endAyah" value="7" min="1">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reciter">القارئ</label>
+                    <select id="reciter" name="reciter">
+                        <option value="ar.alafasy">مشاري العفاسي</option>
+                        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+                        <option value="ar.husary">محمود خليل الحصري</option>
+                        <option value="ar.minshawi">محمد صديق المنشاوي</option>
+                        <option value="ar.hudhaify">علي بن عبد الرحمن الحذيفي</option>
+                        <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+                        <option value="ar.saoodshuraym">سعود الشريم</option>
+                        <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+                        <option value="ar.muhammadayyoub">محمد أيوب</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>المظهر</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="light" checked> فاتح
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="theme" value="dark"> داكن
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="width">العرض (مثال: 100% أو 400px)</label>
+                        <input type="text" id="width" name="width" value="100%">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">الارتفاع (مثال: 500px)</label>
+                        <input type="text" id="height" name="height" value="500px">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="primaryColor">اللون الأساسي</label>
+                        <input type="color" id="primaryColor" name="primaryColor" value="#1a5e4d">
+                    </div>
+                    <div class="form-group">
+                        <label for="secondaryColor">اللون الثانوي</label>
+                        <input type="color" id="secondaryColor" name="secondaryColor" value="#2c937a">
+                    </div>
+                </div>
+            </form>
+            
+            <div class="embed-code-container">
+                <h3><i class="fa-solid fa-code"></i> كود التضمين</h3>
+                <textarea id="embedCode" readonly></textarea>
+                <p class="help-text">انقر للنسخ. ضع هذا الكود في أي مكان داخل موقعك.</p>
+            </div>
+        </aside>
+        
+        <!-- Preview Area -->
+        <main class="preview-area">
+            <div class="preview-badge">
+                <i class="fa-solid fa-eye"></i> معاينة حية
+            </div>
+            
+            <div class="iframe-wrapper">
+                <iframe id="previewIframe" src="embed.html" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

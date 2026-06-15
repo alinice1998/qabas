@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qabas Widget</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="widget-body">
+    <div id="qabas-widget" class="qabas-widget glass" data-theme="light">
+        <div id="widget-header" class="qabas-widget-header">
+            <h3 id="surah-name">جاري التحميل...</h3>
+            <span id="ayah-range" class="ayah-range-text"></span>
+        </div>
+
+        <div id="widget-content" class="qabas-widget-content">
+            <div id="loading-indicator" class="loading-spinner">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+            <div id="error-message" class="error-message" style="display: none;"></div>
+            <div id="verses-container" class="verses-container"></div>
+        </div>
+
+        <div class="qabas-widget-controls">
+            <audio id="quran-audio" preload="auto"></audio>
+            <button id="play-btn" class="icon-button play-btn" aria-label="Play">
+                <i class="fa-solid fa-play" style="margin-left: 2px;"></i>
+            </button>
+        </div>
+    </div>
+    
+    <script src="widget.js"></script>
+</body>
+</html>
